@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /product.html
 Sitemap: https://www.vayumed.com/sitemap.xml

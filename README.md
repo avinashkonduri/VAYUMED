@@ -1,11 +1,11 @@
 # VAYUMED Medical Equipment Website
 
-Static responsive website using HTML, Tailwind CSS browser CDN, custom CSS, and vanilla JavaScript.
+Static responsive website using HTML, custom CSS, and vanilla JavaScript.
 
 ## Pages
 - `index.html` — home / category preview
 - `equipment.html` — equipment tiles and search
-- `product.html?id=...` — dynamic product detail page for each equipment item
+- `product.html?id=...` — legacy link that redirects to the matching static category page
 
 ## Equipment catalog included
 - Oxygen concentrators: 5 LPM, 10 LPM
@@ -24,17 +24,19 @@ Static responsive website using HTML, Tailwind CSS browser CDN, custom CSS, and 
 Open `index.html` directly or use VS Code Live Server.
 
 ## Lead gate / Google Sheets
-The site requires Full Name, a valid Indian mobile number, and Email before unlocking the catalogue. The unlock is saved in `sessionStorage` for the current browser tab session.
+The site requires Full Name, a valid Indian mobile number, and Email before unlocking detailed model options and WhatsApp product enquiries. The unlock is saved in `sessionStorage` for the current browser tab session.
 
-In `assets/app.js`, set `GOOGLE_SHEETS_WEB_APP_URL` to your deployed Google Apps Script Web App URL. The frontend currently logs leads to the console if no endpoint is configured; it does not persist leads to a sheet until configured.
+The Apps Script endpoint is configured in assets/app.js. The no-cors request cannot confirm that a lead was saved. Verify the destination sheet before launch.
 
 Important: a client-side gate is not real security. The product metadata is shipped to the browser in JavaScript. If product details must be inaccessible before form submission, move the product data behind a backend and verify access server-side.
 
-## SEO
-Includes page titles/descriptions, canonical URLs, OG metadata, MedicalBusiness schema, robots.txt and sitemap.xml. Replace `https://www.vayumed.com/` if the production domain differs. Add product detail URLs to the sitemap if you later use separate static detail pages. This dynamic product page uses query parameters, which are less ideal for product-specific SEO than individual HTML pages.
+## SEO and publishing
 
-## Tailwind
-The browser CDN is used for easy editing. Compile Tailwind for production with the official Tailwind CLI: https://tailwindcss.com/docs/installation/tailwind-cli
+Run `node build-seo.cjs` after editing assets/catalogue.js, the product.html template or shared metadata. The script updates index.html, equipment.html, product.html, the 11 category pages, robots.txt and sitemap.xml. Edit the template instead of editing generated category pages directly. Keep the HTML marker comments intact.
+
+Publish all root HTML files, assets/, robots.txt and sitemap.xml together. The configured public origin is https://www.vayumed.com/. Serve index.html at / and redirect alternate hosts and HTTP to the canonical HTTPS host. Preserve query strings for legacy product links. Product summaries and category links are public. Model lists and product enquiry buttons use the existing form. The rental filter shares the main catalogue canonical.
+
+After DNS and HTTPS are active, verify that each sitemap URL returns HTTP 200 and the intended page. Verify ownership in Google Search Console and submit https://www.vayumed.com/sitemap.xml. Check rendered URLs, indexing and performance after launch. Test lead delivery separately.
 
 ## Reference-inspired layout
 The design uses common healthcare UX patterns: service-led hero, clear rental/purchase CTA, scannable category cards, detail pages, phone CTA and support steps. It does not copy the reference websites' text, code or proprietary design assets.

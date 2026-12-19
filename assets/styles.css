@@ -1,8 +1,8 @@
 :root {
     --navy: #082f49;
     --navy2: #0c4664;
-    --teal: #0f9d94;
-    --teal2: #087f78;
+    --teal: #00796f;
+    --teal2: #00655e;
     --ink: #122b3a;
     --muted: #607482;
     --line: #dce7eb;
@@ -156,28 +156,6 @@ a {
     width: 100%
 }
 
-.hero {
-    position: relative;
-    min-height: 620px;
-    display: flex;
-    align-items: center;
-    color: white;
-    background: #082f49 url('https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;
-    isolation: isolate
-}
-
-.hero-shade {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, #06283df2 0%, #082f49d9 48%, #082f4960 100%);
-    z-index: -1
-}
-
-.hero-content {
-    padding-top: 82px;
-    padding-bottom: 88px
-}
-
 .eyebrow {
     font-size: 11px;
     letter-spacing: .18em;
@@ -202,52 +180,6 @@ a {
 .hero h1 span,
 .page-hero h1 span {
     color: #7ce1d8
-}
-
-.hero-copy {
-    max-width: 620px;
-    color: #e1edf1;
-    font-size: 18px;
-    line-height: 1.7;
-    margin: 22px 0 28px
-}
-
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px
-}
-
-.hero-trust {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 25px;
-    margin-top: 28px;
-    font-size: 13px;
-    color: #d2e4e9
-}
-
-.hero-badge {
-    position: absolute;
-    bottom: 28px;
-    right: max(20px, calc((100vw - 1180px)/2));
-    display: flex;
-    flex-direction: column;
-    padding: 15px 18px;
-    background: #fff;
-    color: var(--navy);
-    border-radius: 14px;
-    box-shadow: 0 15px 40px #001d2b40
-}
-
-.hero-badge strong {
-    font-family: Manrope, sans-serif;
-    font-size: 17px
-}
-
-.hero-badge span {
-    font-size: 11px;
-    color: var(--muted)
 }
 
 .service-strip {
@@ -359,7 +291,8 @@ a {
 .tile-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    padding: 10px;
     transition: transform .35s
 }
 
@@ -647,7 +580,8 @@ footer {
 .detail-photo {
     width: 100%;
     height: 420px;
-    object-fit: cover;
+    object-fit: contain;
+    padding: 28px;
     border-radius: 20px;
     background: #eaf3f4
 }
@@ -896,6 +830,8 @@ footer {
         height: 65px
     }
 
+}
+@media(max-width:930px) {
     .menu-toggle {
         display: block
     }
@@ -927,43 +863,6 @@ footer {
 
     .site-header nav .btn {
         margin-top: 12px
-    }
-
-    .hero {
-        min-height: 600px;
-        background-position: 62% center
-    }
-
-    .hero-shade {
-        background: linear-gradient(90deg, #06283df5, #082f49dc 75%, #082f49a8)
-    }
-
-    .hero-content {
-        padding-top: 65px;
-        padding-bottom: 80px
-    }
-
-    .hero h1 {
-        font-size: clamp(40px, 10vw, 58px)
-    }
-
-    .hero-copy {
-        font-size: 16px
-    }
-
-    .hero-badge {
-        right: 15px;
-        bottom: 12px;
-        padding: 10px 13px
-    }
-
-    .hero-badge strong {
-        font-size: 14px
-    }
-
-    .hero-trust {
-        gap: 12px;
-        font-size: 11px
     }
 
     .service-grid {
@@ -1091,3 +990,162 @@ footer {
         grid-template-columns: 1fr
     }
 }
+/* Shared defaults and navigation */
+body { line-height: 1.5; font-family: "DM Sans", Arial, sans-serif }
+h1,h2,h3,p { margin: 0 }
+h1,h2,h3 { font-weight: 800; line-height: 1.2 }
+button,input,select { font: inherit; color: inherit }
+img { max-width: 100%; display: block }
+button { cursor: pointer }
+.skip { position: fixed; top: -100px; background: white; padding: 12px; z-index: 100 }
+.skip:focus { top: 0 }
+:focus-visible { outline: 3px solid #db8522; outline-offset: 3px }
+.site-header nav a[aria-current] { text-decoration: underline; text-underline-offset: 7px }
+.btn { border-radius: 9px; padding: 13px 21px }
+.btn-primary:hover { background: #005b55 }
+.btn:disabled { opacity: .65; cursor: wait }
+.hero { background: linear-gradient(110deg,#f4fbfa,#d6f2ec); color: var(--navy) }
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    align-items: center;
+    gap: 4%;
+    padding-block: clamp(44px,5vw,76px)
+}
+.hero .eyebrow { display: flex; align-items: center; gap: 12px; text-transform: uppercase; margin-bottom: 21px }
+.hero .eyebrow::before { content: ""; width: 36px; height: 2px; background: var(--teal) }
+.hero h1 { font-size: clamp(36px,4.85vw,63px); letter-spacing: -.055em; line-height: 1.12 }
+.hero h1 span { color: var(--teal) }
+.hero-copy { max-width: 490px; font-size: 18px; line-height: 1.65; color: #405d6c; margin: 22px 0 30px }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px }
+.call { border-color: #95bfbc; background: #ffffff99 }
+.call:hover { background: white }
+.call svg { width: 18px; color: var(--teal) }
+.hero-photo {
+    width: 100%;
+    aspect-ratio: 1.28;
+    object-fit: cover;
+    border-radius: 100px 22px 100px 22px;
+    box-shadow: 0 18px 42px #07364921
+}
+.service-num { display: grid; place-items: center; background: #e4f6f2; width: 44px; height: 44px; border-radius: 14px }
+.service-grid h2 { margin-top: 14px; color: var(--navy) }
+.service-grid p { font-size: 14px }
+.tile-card:focus-within { outline: 3px solid var(--teal) }
+.product-card-link { display: block; height: 100% }
+.gate-hint { background: linear-gradient(125deg,#f4fafa,#e5f5f3); border-style: solid }
+.page-hero h1 { margin-bottom: 16px }
+.modal-card form { grid-template-columns: minmax(0,1fr) }
+@media(max-width: 830px) {
+    .hero-content { grid-template-columns: 1fr; gap: 32px }
+    .hero-photo { aspect-ratio: 2; border-radius: 55px 14px 55px 14px }
+    .hero-copy { font-size: 16px; margin: 16px 0 22px }
+    .hero h1 { font-size: clamp(29px,8.8vw,52px) }
+    .topbar-inner { align-items: center; gap: 6px }
+    .topbar a { white-space: nowrap }
+    .modal-card { padding: 22px }
+    .hero-actions .btn { padding-inline: 14px }
+}
+@media(prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto }
+    * { transition: none !important }
+}
+.breadcrumbs { flex-wrap: wrap; overflow-wrap: anywhere }
+.product-detail > * { min-width: 0; overflow-wrap: anywhere }
+@media(max-width: 480px) {
+    .detail-copy h1 { font-size: 28px }
+    .detail-actions .btn { width: 100% }
+}
+
+/* Catalogue and product details */
+.page-hero { padding: 42px 0 30px }
+.page-hero + .section { padding-top: 36px }
+.page-hero .breadcrumbs { color: #d0e9ed; margin-top: 20px }
+.page-hero .breadcrumbs a:hover { color: white; text-decoration: underline }
+.detail-hero .breadcrumbs { color: #496678; font-size: 14px }
+.detail-hero .breadcrumbs a { color: var(--teal2); font-weight: 700 }
+.catalogue-bar { align-items: center; margin-bottom: 22px }
+.catalogue-bar[hidden] { display: none }
+.catalogue-bar h2 { font-size: 24px; margin: 0 }
+.filter-wrap { position: relative }
+.filter-wrap::before {
+    content: ""; position: absolute; left: 17px; top: 15px;
+    width: 14px; height: 14px; border: 2px solid var(--teal); border-radius: 50%
+}
+.filter-wrap::after {
+    content: ""; position: absolute; top: 29px; left: 28px; width: 8px;
+    height: 2px; transform: rotate(45deg); background: var(--teal)
+}
+.filter-wrap input { padding-left: 44px; width: min(100%,360px); background: #f6fafa; font-size: 15px }
+@media(min-width:931px) { .filter-wrap { width: 360px } }
+.no-results { grid-column: 1/-1; text-align: center; padding: 44px 20px; background: var(--pale); border-radius: 16px }
+.no-results button { border: none; padding: 0; background: none; text-decoration: underline }
+.tile-image,.detail-photo { background: linear-gradient(130deg,#f2faf9,#e7f3f6) }
+.product-card-link,.tile-body { display: flex; flex-direction: column }
+.tile-body { flex: 1 }
+.tile-link { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line) }
+.btn-outline-dark { background: white; color: var(--teal2); border-color: #91bcb8 }
+.btn-outline-dark:hover { background: #eef9f7 }
+.detail-actions .btn { padding-inline: 15px }
+@media(max-width:600px) {
+    .topbar-inner span { display: none }
+    .topbar-inner { justify-content: center; font-size: 13px; padding: 6px 0 }
+    .hero-content { padding-block: 32px }
+    .hero-copy { font-size: 16px }
+    .service-grid article { padding: 16px 12px !important }
+    .service-grid p { font-size: 13px }
+    .catalogue-bar { align-items: stretch }
+    .filter-wrap input { width: 100% }
+    .tile-category { font-size: 9px; letter-spacing: .07em }
+    .detail-photo { height: 220px; padding: 12px }
+}
+
+.contact-panel {
+    width: min(410px, 92vw);
+    border: 0;
+    border-radius: 20px;
+    padding: 32px 24px;
+    color: var(--navy);
+    text-align: center;
+    box-shadow: 0 20px 70px #06283d42
+}
+.contact-panel::backdrop { background: #06283da8 }
+.contact-number { display: block; margin: 14px 0; font-size: 23px; font-weight: 700; user-select: all }
+.contact-panel .btn { width: 100%; margin-bottom: 10px }
+.contact-panel .text-link { display: inline-block; margin-top: 10px }
+.contact-panel .modal-close { color: var(--navy) }
+
+/* Keep the full reference photo visible on the detail page. */
+.tile-image img[src$=".jpg"] { padding: 0; object-fit: cover }
+.tile-image img[src$="oxygen-concentrator.jpg"],
+.tile-image img[src$="monitors.jpg"],
+.tile-image img[src$="bpap.jpg"],
+.tile-image img[src$="suction-machines.jpg"],
+.tile-image img[src$="abpm-machine.jpg"],
+.tile-image img[src$="dvt-machine.jpg"],
+.tile-image img[src$="cpap.jpg"],
+.tile-image img[src$="syringe-pumps.jpg"] { object-fit: contain }
+.detail-photo[src$=".jpg"] { padding: 0; object-fit: contain }
+.photo-credits { padding-top: 16px; font-size: 13px; overflow-wrap: anywhere }
+.photo-credits summary { cursor: pointer; color: white }
+.photo-credits p { margin-top: 12px }
+.photo-credits a { color: #9ce4dc; text-decoration: underline }
+.photo-credits li { margin-bottom: 6px }
+
+.category-links:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr));
+    gap: 10px;
+}
+.category-links a {
+    padding: 14px 16px;
+    background: var(--pale);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--navy);
+    font-weight: 700;
+}
+.category-links a:hover { color: var(--teal2); border-color: var(--teal) }
+.detail-copy .gate-hint { padding: 18px; text-align: left }
+.detail-copy .gate-hint p { margin: 0 0 12px }
+.detail-copy .detail-actions { align-items: center }

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+<defs><linearGradient id="case" x2="0.4" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#d6ebf0"/></linearGradient></defs>
+<circle cx="120" cy="88" r="74" fill="#d5efeb"/>
+<ellipse cx="120" cy="157" rx="78" ry="6" fill="#14445e" opacity=".1"/>
+<g stroke="#164563" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="85" cy="150" r="6" fill="#164563"/><circle cx="152" cy="150" r="6" fill="#164563"/><rect x="94" y="21" width="49" height="23" rx="8" fill="url(#case)"/><rect x="70" y="32" width="97" height="114" rx="14" fill="url(#case)"/><rect x="79" y="42" width="78" height="32" rx="7" fill="#164563"/><rect x="85" y="48" width="35" height="19" rx="4" fill="#54cabc"/><circle cx="140" cy="58" r="9" fill="url(#case)"/><path d="M90 94H119M90 103H119M90 112H119M90 121H119M152 79V66H179Q194 66 194 82V108" fill="none"/><rect x="138" y="84" width="20" height="45" rx="6" fill="#54cabc"/><rect x="136" y="79" width="24" height="10" rx="5" fill="url(#case)"/><path d="M144 100H151M144 109H151" fill="none"/></g></svg>

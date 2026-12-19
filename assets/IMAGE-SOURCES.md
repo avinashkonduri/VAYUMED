@@ -1,14 +1,7 @@
-# VAYUMED Image Sources
+# VAYUMED images
 
-The current website uses remote Pexels images. Pexels states that its photos/videos are free for commercial use under its license. Review the license and any third-party rights before publishing.
+The home page uses a local copy of the previous Unsplash hero photo at https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1500&q=85
 
-Official license: https://www.pexels.com/license/
+Catalogue photos are local JPEG copies of Wikimedia Commons previews. Source, author and licence links are in photoCredits in app.js and shown in each footer. Files are unchanged apart from filenames. CSS crops some card previews. Detail views show the whole photo.
 
-Current image URLs are stored directly in `index.html`. Replace them with VAYUMED-owned/product-authorized images before launch where possible.
-
-Main image examples:
-- https://images.pexels.com/photos/30428332/pexels-photo-30428332.jpeg?auto=compress&cs=tinysrgb&w=1200
-- https://images.pexels.com/photos/10996739/pexels-photo-10996739.jpeg?auto=compress&cs=tinysrgb&w=900
-- https://images.pexels.com/photos/13697732/pexels-photo-13697732.jpeg?auto=compress&cs=tinysrgb&w=900
-- https://images.pexels.com/photos/7089016/pexels-photo-7089016.jpeg?auto=compress&cs=tinysrgb&w=900
-- https://images.pexels.com/photos/36595246/pexels-photo-36595246.jpeg?auto=compress&cs=tinysrgb&w=900
+Original SVG category illustrations are retained as fallbacks.
